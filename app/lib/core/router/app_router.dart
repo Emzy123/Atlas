@@ -32,6 +32,8 @@ import '../../features/user/profile/screens/profile_limits_screen.dart';
 import '../../features/user/profile/screens/profile_security_screen.dart';
 import '../../features/user/profile/screens/profile_statements_screen.dart';
 import '../../features/user/profile/screens/profile_support_screen.dart';
+import '../../features/user/settings/user_settings_screen.dart';
+import '../../features/user/showcase/feature_showcase_screen.dart';
 import '../../features/user/transfer/transfer_screen.dart';
 import '../../features/user/user_dashboard_screen.dart';
 import '../../features/user/user_shell.dart';
@@ -124,6 +126,36 @@ class AppRouter {
               },
             ),
             routes: [
+              GoRoute(
+                path: 'settings',
+                builder: (context, state) => const UserSettingsScreen(),
+              ),
+              GoRoute(
+                path: 'goals',
+                builder: (context, state) => const FeatureShowcaseScreen(
+                  title: 'Life Goals Lab',
+                  subtitle: 'Plan savings targets and milestone rewards.',
+                  icon: Icons.school_rounded,
+                  highlights: [
+                    'Education savings plans',
+                    'Retirement milestones',
+                    'Custom life-goal trackers',
+                  ],
+                ),
+              ),
+              GoRoute(
+                path: 'business',
+                builder: (context, state) => const FeatureShowcaseScreen(
+                  title: 'Businesses',
+                  subtitle: 'Tools for teams, payouts, and business banking.',
+                  icon: Icons.business_center_rounded,
+                  highlights: [
+                    'Business account overview',
+                    'Team payout workflows',
+                    'Merchant settlement insights',
+                  ],
+                ),
+              ),
               GoRoute(
                 path: 'kyc/pending',
                 builder: (context, state) => UserWalletScope(
